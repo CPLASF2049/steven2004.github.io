@@ -143,6 +143,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .markdown-body strong { color: var(--journal-ink); }
 .markdown-body hr { height: 1px; border: 0; background: var(--journal-line); margin: 2.3em 0; }
 .markdown-body img { border-radius: 12px; margin: 1.5rem auto; }
+/* 生活照片：在正文中保持竖幅比例，居中展示，不占满整段版面。 */
+.markdown-body img[src*="/img/200days/"] { display: block; width: 100%; max-width: 360px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; margin: 2rem auto 1.25rem; border-radius: 16px; box-shadow: 0 14px 36px rgba(25, 54, 43, .14); }
 .markdown-body table { display: block; width: 100%; max-width: 100%; overflow-x: auto; font-size: .9em; margin: 1.5em 0; border: 1px solid var(--journal-line); border-radius: 10px; }
 .markdown-body table th { background: var(--journal-soft); color: var(--journal-ink); }
 .markdown-body table tr { background: var(--journal-surface); }

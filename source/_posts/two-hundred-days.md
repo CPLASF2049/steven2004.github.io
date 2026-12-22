@@ -17,6 +17,8 @@ banner_img: /img/cover-200days.jpg
 心跳就先于脚步
 奔向了你
 
+![去杭州高铁上的合影](/img/200days/01-hangzhou-train.jpg "去杭州的高铁上 · 2026.10.14")
+
 从第一秒起
 吻就没有停过
 从头亲到尾
@@ -47,6 +49,8 @@ banner_img: /img/cover-200days.jpg
 调皮地替你涂上
 限定版“黑色口红”
 
+![上海餐桌前的合影](/img/200days/02-shanghai-table.jpg "一起吃饭的时候 · 2026.10.17")
+
 我认真吻过
 你全身的每一处地方
 像盖下专属小印章
@@ -56,6 +60,8 @@ banner_img: /img/cover-200days.jpg
 还没来得及攥紧
 离别就匆匆
 画上了句号
+
+![一起逛街时的合影](/img/200days/03-shanghai-street.jpg "一起逛街的时候 · 2026.10.18")
 
 分开以后
 日子变得很难熬
@@ -83,6 +89,8 @@ banner_img: /img/cover-200days.jpg
 把寻常日子
 过得热乎又安心
 
+![江边步道上的两人影子](/img/200days/04-river-walk.jpg "江边的午后 · 2026.11.19")
+
 最记得那天等船
 江风很大
 吹得人往彼此怀里躲
@@ -99,6 +107,8 @@ banner_img: /img/cover-200days.jpg
 是不是也会像这样
 由我站在前面
 为你挡住迎面的风？
+
+![等船时的合影](/img/200days/05-ferry.jpg "等船的傍晚 · 2026.11.19")
 
 这第二个一百天
 装下了太多小美好

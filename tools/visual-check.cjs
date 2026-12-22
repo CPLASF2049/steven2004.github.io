@@ -112,16 +112,28 @@ async function main() {
   }
   if (process.env.BLOG_POST_ONLY) {
     const route = process.env.BLOG_POST_ONLY.replace(/^\/+/, '');
+    const expected = {
+      tables: process.env.BLOG_EXPECT_TABLES === undefined ? 5 : Number(process.env.BLOG_EXPECT_TABLES),
+      figures: process.env.BLOG_EXPECT_FIGURES === undefined ? 5 : Number(process.env.BLOG_EXPECT_FIGURES),
+      math: process.env.BLOG_EXPECT_MATH === undefined ? 3 : Number(process.env.BLOG_EXPECT_MATH),
+      captions: process.env.BLOG_EXPECT_CAPTIONS === undefined ? 0 : Number(process.env.BLOG_EXPECT_CAPTIONS)
+    };
     await auditImages(route, 'post-images');
     await visit('post-desktop', route, 1440, 1000);
     await visit('post-mobile', route, 390, 844);
     await visit('post-table', route, 390, 844, false, '.markdown-body table');
     await visit('post-dark', route, 1440, 1000, true);
+    if (process.env.BLOG_POST_SCROLL) {
+      await visit('post-scrolled', route, 1440, 1000, false, process.env.BLOG_POST_SCROLL);
+      await visit('post-scrolled-mobile', route, 390, 844, false, process.env.BLOG_POST_SCROLL);
+    }
     const audit = await evaluate(`(() => {
       const body = document.querySelector('.markdown-body');
       return {
         tables: body.querySelectorAll('table').length,
         figures: body.querySelectorAll('img').length,
+        captions: body.querySelectorAll('figcaption.image-caption').length,
+        imageWidths: [...body.querySelectorAll('img')].map(i => Math.round(i.getBoundingClientRect().width)),
         math: document.querySelectorAll('.katex').length,
         mathErrors: document.querySelectorAll('.katex-error').length,
         codeBlocks: body.querySelectorAll('pre code').length,
@@ -136,7 +148,7 @@ async function main() {
     fs.writeFileSync(path.join(out,'post-check.json'),JSON.stringify({audit,results,errors},null,2));
     await call('Browser.close');
     const badTable = results.filter(r=>r.name.startsWith('post-table')).some(r=>r.overflow.some(o=>!/license-icon|icon-arrowup/.test(o)));
-    if (audit.tables !== 5 || audit.figures !== 5 || audit.math < 3 || audit.mathErrors || audit.rawDollar || !audit.title || errors.length || badTable || results.some(r=>r.images?.some(i=>!i.ok))) throw new Error('Post verification failed');
+    if (audit.tables !== expected.tables || audit.figures !== expected.figures || audit.math < expected.math || audit.captions < expected.captions || audit.mathErrors || audit.rawDollar || !audit.title || errors.length || badTable || results.some(r=>r.images?.some(i=>!i.ok))) throw new Error('Post verification failed');
     console.log('Article figures, tables, formulas, TOC and mobile layout passed.');
     return;
   }
