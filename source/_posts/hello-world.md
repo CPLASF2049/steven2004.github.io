@@ -13,7 +13,7 @@ banner_img: /img/cover-hello.jpg
 sticky: 100
 ---
 
-折腾了一下午，这个博客终于上线了。地址是 <https://CPLASF2049.github.io/steven2004.github.io/>。
+折腾了一下午，这个博客终于上线了。地址是 <https://cplasf2049.github.io/>。
 
 ## 为什么要写博客
 

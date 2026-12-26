@@ -4,21 +4,20 @@
 
 # Site
 title: Steven's Blog
-subtitle: '记录计算机学习日常'
+subtitle: '记录计算机学习，探索技术，也珍藏生活'
 description: >-
-  Steven 的博客，记录计算机学习日常：课程笔记、项目实践与踩坑记录。
-keywords: 博客, 计算机学习, 软件工程, 机器学习, 学习笔记
+  Steven 的博客：记录计算机学习，探索技术，也珍藏生活。内容涵盖量子计算、量子机器学习、AI Agent、软件工程与生活随笔。
+keywords: 博客, 计算机学习, 软件工程, 机器学习, 量子计算, 量子机器学习, AI Agent, 学习笔记
 author: Steven
 language: zh-CN
 timezone: 'Asia/Shanghai'
 
 # URL
-## 这是「项目站点」：账号 CPLASF2049 下名为 steven2004.github.io 的仓库，
-## 不是账号主页站点，所以网址带一层仓库名的子路径。
+## 用户主页站点：仓库 CPLASF2049/CPLASF2049.github.io 直接挂载在根域名。
 ## 站点地址 = url，站内所有链接前面会自动加上 root。
-url: https://CPLASF2049.github.io/steven2004.github.io
-## 子路径部署的关键配置：必须以 / 开头和结尾，否则 CSS/JS/菜单链接全部 404
-root: /steven2004.github.io/
+url: https://cplasf2049.github.io
+## 根路径部署：root 必须是单斜杠，CSS/JS/菜单链接才会从站点根目录生成。
+root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -116,7 +115,7 @@ theme: fluid
 ## 再由 GitHub Pages 从 gh-pages 分支发布。（详见 README.md）
 deploy:
   type: git
-  repo: https://github.com/CPLASF2049/steven2004.github.io.git
+  repo: https://github.com/CPLASF2049/CPLASF2049.github.io.git
   branch: gh-pages
   # 注意：这里用的是 Luxon 的格式记号（yyyy-MM-dd），不是 Moment 的 YYYY-MM-DD。
   # 部署插件用 Nunjucks 渲染这行，写错会得到一个奇怪的提交信息。
@@ -125,7 +124,7 @@ deploy:
   # 于是 GitHub Pages 仍会用 Jekyll 处理站点。设为 false 才会带上 .nojekyll。
   ignore_hidden: false
   # 如果推送较慢或需要代理，可以改用 SSH 地址：
-  # repo: git@github.com:CPLASF2049/steven2004.github.io.git
+  # repo: git@github.com:CPLASF2049/CPLASF2049.github.io.git
 
 # RSS 订阅（hexo-generator-feed）
 feed:
@@ -182,7 +181,7 @@ markdown:
   images:
     # 浏览器原生 loading=lazy：图片仍在完整加载后显示，不注入占位图。
     lazyload: true
-    # 站点部署在 /steven2004.github.io/ 子路径下，文章里写 ![](/img/xxx.png) 这种
-    # 站内绝对路径时必须给 src 补上 root 前缀，否则图片会指向域名根目录而 404
+    # 站点已部署在根路径下；保留 prepend_root 之后，即使未来更换 root，
+    # 文章里的 ![](/img/xxx.png) 也会自动补上正确的路径前缀。
     prepend_root: true
     post_asset: false

@@ -8,6 +8,15 @@ hexo.extend.filter.register('theme_inject', function(injects) {
   injects.postMarkdownBegin.file('reading-tools', 'layout/inner-reading.ejs');
 });
 
+// Every page gets a branded share image unless the page/post provides its own.
+hexo.extend.filter.register('template_locals', function(locals) {
+  const page = locals.page;
+  if (page && !page.og_img && !page.index_img) {
+    page.og_img = (locals.theme && locals.theme.og_image) || '/img/og-cover.jpg';
+  }
+  return locals;
+});
+
 hexo.on('generateBefore', function() {
   const layout = fs.readFileSync(path.join(hexo.theme_dir, 'layout/layout.ejs'), 'utf8');
   hexo.theme.setView('layout.ejs', layout.replace('<body>', '<body class="<%= is_home() ? \'page-home\' : is_post() ? \'page-post\' : \'page-list\' %>">'));

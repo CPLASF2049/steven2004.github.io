@@ -1,13 +1,13 @@
 <div align="center">
-  <a href="https://cplasf2049.github.io/steven2004.github.io/">
+  <a href="https://cplasf2049.github.io/">
     <img width="100%" src="docs/images/home.jpg" alt="Steven's Blog 首页">
   </a>
 </div>
 
 <p align="center">
-  <a href="https://cplasf2049.github.io/steven2004.github.io/"><img src="https://img.shields.io/badge/WEBSITE-LIVE-196c58?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"></a>
-  <a href="https://github.com/CPLASF2049/steven2004.github.io"><img src="https://img.shields.io/badge/SOURCE-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Source"></a>
-  <a href="https://cplasf2049.github.io/steven2004.github.io/atom.xml"><img src="https://img.shields.io/badge/RSS-SUBSCRIBE-FFA500?style=for-the-badge&logo=rss&logoColor=white" alt="RSS"></a>
+  <a href="https://cplasf2049.github.io/"><img src="https://img.shields.io/badge/WEBSITE-LIVE-196c58?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"></a>
+  <a href="https://github.com/CPLASF2049/CPLASF2049.github.io"><img src="https://img.shields.io/badge/SOURCE-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Source"></a>
+  <a href="https://cplasf2049.github.io/atom.xml"><img src="https://img.shields.io/badge/RSS-SUBSCRIBE-FFA500?style=for-the-badge&logo=rss&logoColor=white" alt="RSS"></a>
   <a href="mailto:hust_steven2004@163.com"><img src="https://img.shields.io/badge/EMAIL-CONTACT-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
@@ -96,13 +96,13 @@ flowchart LR
 **环境要求：** Node.js ≥ 20.19
 
 ```bash
-git clone https://github.com/CPLASF2049/steven2004.github.io.git
-cd steven2004.github.io
+git clone https://github.com/CPLASF2049/CPLASF2049.github.io.git
+cd CPLASF2049.github.io
 npm install
 npx hexo server
 ```
 
-本地预览地址：<http://localhost:4000/steven2004.github.io/>
+本地预览地址：<http://localhost:4000/>
 
 构建并发布站点：
 
@@ -147,7 +147,7 @@ description: 一句话摘要，会显示在首页最新文章中。
 ## 项目结构
 
 ```text
-steven2004.github.io/
+CPLASF2049.github.io/
 ├─ source/
 │  ├─ _posts/              文章（Markdown）
 │  ├─ _data/hero_poems.yml  首页诗词数据
@@ -176,4 +176,4 @@ steven2004.github.io/
 - 文章内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh) 许可协议，转载请注明出处。
 - GitHub：[@CPLASF2049](https://github.com/CPLASF2049)
 - 邮箱：<hust_steven2004@163.com>
-- RSS：<https://cplasf2049.github.io/steven2004.github.io/atom.xml>
+- RSS：<https://cplasf2049.github.io/atom.xml>

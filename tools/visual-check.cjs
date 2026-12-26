@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'preview');
 fs.mkdirSync(out, { recursive: true });
 const profile = path.join(out, `chrome-${Date.now()}`);
-const prefix = '/steven2004.github.io/';
+const prefix = '/';
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.png':'image/png', '.jpg':'image/jpeg', '.gif':'image/gif', '.svg':'image/svg+xml', '.xml':'application/xml', '.woff2':'font/woff2' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let browser, ws, server;
@@ -328,7 +328,7 @@ async function main() {
   results.push({name:'hearts', count:hearts, cleaned:heartsAfter===0});
   // Check all homepage same-site links resolve to generated files.
   const home = fs.readFileSync(path.join(root,'public','index.html'),'utf8');
-  const missingLinks = [...home.matchAll(/href="(\/steven2004\.github\.io\/[^"#]*)"/g)].map(m=>decodeURIComponent(m[1].slice(prefix.length))).filter(p=> !fs.existsSync(path.join(root,'public',p.split('?')[0])));
+  const missingLinks = [...home.matchAll(/href="(\/(?!\/)[^"#]*)"/g)].map(m=>decodeURIComponent(m[1].slice(prefix.length))).filter(p=> !fs.existsSync(path.join(root,'public',p.split('?')[0])));
   const report = {results, errors:[...new Set(errors)], failedRequests:[...new Set(failedRequests)], missingLinks:[...new Set(missingLinks)]};
   fs.writeFileSync(path.join(out,'visual-check.json'), JSON.stringify(report,null,2));
   console.log(JSON.stringify({errors:report.errors, missingLinks:report.missingLinks, interactions:results.filter(x=>x.name==='search'||x.name==='mobile-menu')},null,2));

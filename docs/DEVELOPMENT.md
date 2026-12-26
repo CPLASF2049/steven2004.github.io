@@ -4,12 +4,12 @@
 
 个人博客源码。基于 **Hexo + Fluid**，托管在 **GitHub Pages** 上，没有服务器、没有数据库。
 
-**在线地址：<https://cplasf2049.github.io/steven2004.github.io>**
-**源码仓库：<https://github.com/CPLASF2049/steven2004.github.io>**
+**在线地址：<https://cplasf2049.github.io/>**
+**源码仓库：<https://github.com/CPLASF2049/CPLASF2049.github.io>**
 
 ---
 
-## 先搞清楚这个站点的网址
+## 站点网址
 
 GitHub Pages 有两种站点，网址格式不一样：
 
@@ -20,19 +20,18 @@ GitHub Pages 有两种站点，网址格式不一样：
 
 决定是哪种的，是「**仓库名是否等于 `用户名.github.io`**」。
 
-当前仓库是 `CPLASF2049/steven2004.github.io` —— 用户名是 `CPLASF2049`，仓库名不是 `CPLASF2049.github.io`，
-所以它是**项目站点**，网址多一层仓库名：
+当前仓库是 `CPLASF2049/CPLASF2049.github.io` —— 仓库名与用户名一致，
+所以它是**用户主页站点**，直接使用根域名：
 
 ```text
-https://CPLASF2049.github.io/steven2004.github.io
+https://cplasf2049.github.io/
 ```
 
-这也是 `_config.yml` 里必须有 `root: /steven2004.github.io/` 的原因（见下方常见问题），
-本地预览地址也会带上这一层：<http://localhost:4000/steven2004.github.io/>
+`_config.yml` 对应设置为 `url: https://cplasf2049.github.io` 和 `root: /`，
+本地预览地址也直接是 <http://localhost:4000/>。
 
-> **想换成干净的根域名 `https://CPLASF2049.github.io`？**
-> 把仓库改名为 `CPLASF2049.github.io`（Settings → General → Rename），然后改两个地方：
-> `_config.yml` 里 `url: https://CPLASF2049.github.io`、`root: /`，重新 `blog publish` 即可。
+> 如果以后改回项目站点（仓库名不再等于 `用户名.github.io`），需要把 `root` 改回 `/<仓库名>/`，
+> 并把 `url` 同步改成项目地址。
 
 ---
 
@@ -53,7 +52,7 @@ https://CPLASF2049.github.io/steven2004.github.io
 ## 目录结构
 
 ```text
-steven2004.github.io/
+CPLASF2049.github.io/
 ├─ _config.yml              Hexo 站点配置：站点信息、url/root、部署、markdown、feed/search/sitemap
 ├─ _config.fluid.yml        Fluid 主题配置：改主题只动这个文件
 ├─ package.json             依赖与 npm 脚本
@@ -84,7 +83,7 @@ steven2004.github.io/
 
 | 命令 | 作用 |
 | --- | --- |
-| `blog preview` | 本地预览，地址 <http://localhost:4000/steven2004.github.io/> |
+| `blog preview` | 本地预览，地址 <http://localhost:4000/> |
 | `blog new "文章标题" [slug]` | 新建文章；`slug` 是英文短名，决定网址 |
 | `blog build` | 只构建到 `public/`，不发布 |
 | `blog deploy` | 构建并发布站点到 `gh-pages` 分支 |
@@ -98,7 +97,7 @@ steven2004.github.io/
 
 ```bash
 npx hexo new "文章标题"        # 新建文章
-npx hexo server               # 本地预览（注意地址带仓库名前缀）
+npx hexo server               # 本地预览
 npx hexo clean && npx hexo generate   # 清理并构建
 npx hexo deploy               # 部署：把 public/ 推到 gh-pages 分支
 npx hexo clean && npx hexo g && npx hexo d   # 一键三连
@@ -130,14 +129,14 @@ git add -A && git commit -m "..." && git push             # 同步源码
 推完之后去开启 Pages：
 
 ```text
-https://github.com/CPLASF2049/steven2004.github.io/settings/pages
+https://github.com/CPLASF2049/CPLASF2049.github.io/settings/pages
 ```
 
 - **Source** 选 `Deploy from a branch`
 - **Branch** 选 `gh-pages`，目录选 `/ (root)`
 - 点 **Save**，等 1-2 分钟
 
-然后访问 <https://CPLASF2049.github.io/steven2004.github.io>。
+然后访问 <https://cplasf2049.github.io/>。
 
 > 想了解这个站点的代码结构和这份文档的全部内容，看仓库的 README 即可。
 
@@ -148,7 +147,7 @@ https://github.com/CPLASF2049/steven2004.github.io/settings/pages
 评论已经配好，但需要你在 GitHub 上授权一次：
 
 1. 打开 <https://github.com/apps/utterances>，点 **Install**，
-   选 **Only select repositories**，勾中 `steven2004.github.io`。
+   选 **Only select repositories**，勾中 `CPLASF2049.github.io`。
 2. 打开仓库 **Settings → General → Features**，勾上 **Issues**（评论以 Issue 形式存放）。
 
 配置在 `_config.fluid.yml`：
@@ -160,7 +159,7 @@ post:
     type: utterances
 
 utterances:
-  repo: CPLASF2049/steven2004.github.io
+  repo: CPLASF2049/CPLASF2049.github.io
   issue_term: pathname
   label: utterances
   theme: github-light
@@ -373,21 +372,21 @@ CommonMark 的「左右翼」规则碰上中文标点会失灵。加粗的收尾
 
 **页面完全没样式，CSS/JS 全部 404**
 
-项目站点最常见的坑：`_config.yml` 里的 `root` 不对。
+`_config.yml` 里的 `root` 必须与站点部署位置一致：
 
 - `url` 决定「文章自己的永久链接长什么样」
 - `root` 决定「页面里引用 CSS、JS、图片、菜单时前面加什么」
 
-项目站点必须是 `root: /steven2004.github.io/`（前后斜杠都不能少）。
-只改了 `url` 没改 `root`（默认 `/`），页面就会去找 `https://CPLASF2049.github.io/css/main.css`
-—— 而文件其实在 `/steven2004.github.io/css/main.css`，于是裸奔。
+本站是用户主页站点，使用根路径，因此必须是 `root: /`。
+如果误写成旧的项目路径 `/steven2004.github.io/`，页面就会去请求 `/steven2004.github.io/css/main.css`，
+而文件其实在 `/css/main.css`，于是裸奔。
 
 **本地预览打开是空的 / 文章页 404**
 
-因为站点部署在子路径，本地地址也要带上前缀：
+根路径部署后直接访问：
 
 ```text
-http://localhost:4000/steven2004.github.io/
+http://localhost:4000/
 ```
 
 **公式显示成红色错误框**
@@ -412,7 +411,7 @@ GitHub 早就不能用账号密码推了。去 **Settings → Developer settings
 生成一个 token 当密码用，或者改用 SSH：
 
 ```bash
-git remote set-url origin git@github.com:CPLASF2049/steven2004.github.io.git
+git remote set-url origin git@github.com:CPLASF2049/CPLASF2049.github.io.git
 ```
 
 **部署完了访问还是旧内容**

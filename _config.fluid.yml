@@ -12,7 +12,23 @@
 # ---------- 全局 ----------
 # 站点图标
 favicon: /img/favicon.png
-apple_touch_icon: /img/favicon.png
+apple_touch_icon: /img/apple-touch-icon.png
+
+# 浏览器标题分隔符：文章页显示为「文章标题 · Steven's Blog」
+tab_title_separator: " · "
+
+# 没有单独封面的页面（首页 / 关于 / 归档等）使用这张品牌分享图
+og_image: /img/og-cover.jpg
+
+# 与站点深青色视觉一致的浏览器 / 桌面端主题色
+color:
+  navbar_bg_color: "#173a30"
+  navbar_bg_color_dark: "#12231f"
+
+# 品牌元信息
+custom_head: |
+  <meta name="application-name" content="Steven's Blog">
+  <meta name="apple-mobile-web-app-title" content="Steven's Blog">
 
 # 代码块：保留复制按钮与语言标签
 code:
@@ -246,7 +262,7 @@ post:
 # ---------- 评论：Utterances ----------
 # 使用前需要给仓库安装 Utterances App 并开启 Issues，详见 README.md
 utterances:
-  repo: CPLASF2049/steven2004.github.io
+  repo: CPLASF2049/CPLASF2049.github.io
   issue_term: pathname
   label: utterances
   theme: github-light
