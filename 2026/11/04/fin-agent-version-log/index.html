@@ -8,25 +8,25 @@
 <head>
   <meta charset="UTF-8">
 
-  <link rel="apple-touch-icon" sizes="76x76" href="/steven2004.github.io/img/favicon.png">
-  <link rel="icon" href="/steven2004.github.io/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/apple-touch-icon.png">
+  <link rel="icon" href="/img/favicon.png">
   
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
-  <meta name="theme-color" content="#2f4154">
+  <meta name="theme-color" content="#173a30">
   <meta name="author" content="Steven">
-  <meta name="keywords" content="博客, 计算机学习, 软件工程, 机器学习, 学习笔记">
+  <meta name="keywords" content="博客, 计算机学习, 软件工程, 机器学习, 量子计算, 量子机器学习, AI Agent, 学习笔记">
   
     <meta name="description" content="从一句需求到能跑的 A 股投研 Agent 的完整施工记录：MCP 工具面、Supervisor 编排、降级说实话、审查与事实对账、预算穿透、断线重连，以及那些被推翻的设计。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="金融Fin-agent项目开发版本迭代实录">
-<meta property="og:url" content="https://cplasf2049.github.io/steven2004.github.io/2026/11/04/fin-agent-version-log/index.html">
+<meta property="og:url" content="https://cplasf2049.github.io/2026/11/04/fin-agent-version-log/index.html">
 <meta property="og:site_name" content="Steven&#39;s Blog">
 <meta property="og:description" content="从一句需求到能跑的 A 股投研 Agent 的完整施工记录：MCP 工具面、Supervisor 编排、降级说实话、审查与事实对账、预算穿透、断线重连，以及那些被推翻的设计。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://cplasf2049.github.io/steven2004.github.io/img/cover-agent.jpg">
+<meta property="og:image" content="https://cplasf2049.github.io/img/cover-agent.jpg">
 <meta property="article:published_time" content="2026-11-03T19:40:00.000Z">
 <meta property="article:modified_time" content="2026-11-03T19:40:00.000Z">
 <meta property="article:author" content="Steven">
@@ -37,11 +37,15 @@
 <meta property="article:tag" content="大模型">
 <meta property="article:tag" content="量化投研">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cplasf2049.github.io/steven2004.github.io/img/cover-agent.jpg">
+<meta name="twitter:image" content="https://cplasf2049.github.io/img/cover-agent.jpg">
   
   
   
-  <title>金融Fin-agent项目开发版本迭代实录 - Steven&#39;s Blog</title>
+    <meta name="application-name" content="Steven's Blog">
+<meta name="apple-mobile-web-app-title" content="Steven's Blog">
+
+  
+  <title>金融Fin-agent项目开发版本迭代实录 · Steven&#39;s Blog</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -67,42 +71,42 @@
 <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
 
 
-<link  rel="stylesheet" href="/steven2004.github.io/css/main.css" />
+<link  rel="stylesheet" href="/css/main.css" />
 
 
-  <link id="highlight-css" rel="stylesheet" href="/steven2004.github.io/css/highlight.css" />
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
   
-    <link id="highlight-css-dark" rel="stylesheet" href="/steven2004.github.io/css/highlight-dark.css" />
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
 
 
   
-<link rel="stylesheet" href="/steven2004.github.io/css/custom.css">
-<link rel="stylesheet" href="/steven2004.github.io/css/editorial.css">
-<link rel="stylesheet" href="/steven2004.github.io/css/hero-writing.css">
-<link rel="stylesheet" href="/steven2004.github.io/css/inner-pages.css">
-<link rel="stylesheet" href="/steven2004.github.io/css/mobile-stability.css">
+<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/editorial.css">
+<link rel="stylesheet" href="/css/hero-writing.css">
+<link rel="stylesheet" href="/css/inner-pages.css">
+<link rel="stylesheet" href="/css/mobile-stability.css">
 
 
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"cplasf2049.github.io","root":"/steven2004.github.io/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h2,h3,h4","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h2,h3,h4","collapseDepth":0},"lazyload":{"enable":false,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/steven2004.github.io/local-search.xml","include_content_in_search":true};
+    var CONFIG = {"hostname":"cplasf2049.github.io","root":"/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h2,h3,h4","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":false,"placement":"right","headingSelector":"h2,h3,h4","collapseDepth":0},"lazyload":{"enable":false,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
       Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
     }
   </script>
-  <script  src="/steven2004.github.io/js/utils.js" ></script>
-  <script  src="/steven2004.github.io/js/color-schema.js" ></script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
   
 
 
   
-<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/steven2004.github.io/atom.xml" title="Steven's Blog" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Steven's Blog" type="application/atom+xml">
 </head>
 
 
@@ -115,7 +119,7 @@
 <div class="header-inner " style="height: 70vh;">
   <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
-    <a class="navbar-brand" href="/steven2004.github.io/">
+    <a class="navbar-brand" href="/">
       <strong>Steven&#39;s Blog</strong>
     </a>
 
@@ -134,7 +138,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/steven2004.github.io/" target="_self">
+              <a class="nav-link" href="/" target="_self">
                 <i class="iconfont icon-home-fill"></i>
                 <span>首页</span>
               </a>
@@ -146,7 +150,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/steven2004.github.io/archives/" target="_self">
+              <a class="nav-link" href="/archives/" target="_self">
                 <i class="iconfont icon-archive-fill"></i>
                 <span>归档</span>
               </a>
@@ -158,7 +162,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/steven2004.github.io/categories/" target="_self">
+              <a class="nav-link" href="/categories/" target="_self">
                 <i class="iconfont icon-category-fill"></i>
                 <span>分类</span>
               </a>
@@ -170,7 +174,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/steven2004.github.io/tags/" target="_self">
+              <a class="nav-link" href="/tags/" target="_self">
                 <i class="iconfont icon-tags-fill"></i>
                 <span>标签</span>
               </a>
@@ -182,7 +186,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/steven2004.github.io/about/" target="_self">
+              <a class="nav-link" href="/about/" target="_self">
                 <i class="iconfont icon-user-fill"></i>
                 <span>关于</span>
               </a>
@@ -220,7 +224,7 @@
           
           
             <div class="col-4 mobile-grid-cell">
-              <a href="/steven2004.github.io/" target="_self">
+              <a href="/" target="_self">
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-home-fill"></i>
                   <span>首页</span>
@@ -234,7 +238,7 @@
           
           
             <div class="col-4 mobile-grid-cell">
-              <a href="/steven2004.github.io/archives/" target="_self">
+              <a href="/archives/" target="_self">
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-archive-fill"></i>
                   <span>归档</span>
@@ -248,7 +252,7 @@
           
           
             <div class="col-4 mobile-grid-cell">
-              <a href="/steven2004.github.io/categories/" target="_self">
+              <a href="/categories/" target="_self">
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-category-fill"></i>
                   <span>分类</span>
@@ -262,7 +266,7 @@
           
           
             <div class="col-4 mobile-grid-cell">
-              <a href="/steven2004.github.io/tags/" target="_self">
+              <a href="/tags/" target="_self">
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-tags-fill"></i>
                   <span>标签</span>
@@ -276,7 +280,7 @@
           
           
             <div class="col-4 mobile-grid-cell">
-              <a href="/steven2004.github.io/about/" target="_self">
+              <a href="/about/" target="_self">
                 <div class="mobile-grid-item">
                   <i class="iconfont icon-user-fill"></i>
                   <span>关于</span>
@@ -316,7 +320,7 @@
     
 
 <div id="banner" class="banner"
-     style="background: url('/steven2004.github.io/img/cover-agent.jpg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/cover-agent.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.45)">
       <div class="banner-text text-center fade-in-up">
@@ -400,7 +404,7 @@
             
             
               <div class="markdown-body">
-                <div class="reading-toolbar"><nav class="inner-breadcrumb" aria-label="当前位置"><a href="/steven2004.github.io/">首页</a><span aria-hidden="true">/</span><a href="/steven2004.github.io/archives/">文章</a><span aria-hidden="true">/</span><a href="/steven2004.github.io/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E8%B7%B5/">项目实践</a></nav><a href="#board" class="reading-mark">阅读正文 <span aria-hidden="true">↓</span></a></div>
+                <div class="reading-toolbar"><nav class="inner-breadcrumb" aria-label="当前位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/archives/">文章</a><span aria-hidden="true">/</span><a href="/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E8%B7%B5/">项目实践</a></nav><a href="#board" class="reading-mark">阅读正文 <span aria-hidden="true">↓</span></a></div>
 
 <details class="mobile-reading-toc"><summary><span class="mobile-toc-label">本文目录</span><span class="mobile-toc-hint">展开 / 收起</span></summary><nav aria-label="文章章节"><ol class="mobile-outline"><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#0-%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E8%BF%99%E6%98%AF%E4%BB%80%E4%B9%88"><span class="mobile-outline-text">0. 先说清楚这是什么</span></a></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#1-%E8%B5%B7%E7%82%B9%EF%BC%9A%E4%B8%80%E5%8F%A5%E6%A8%A1%E7%B3%8A%E7%9A%84%E9%9C%80%E6%B1%82"><span class="mobile-outline-text">1. 起点：一句模糊的需求</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%83%B3"><span class="mobile-outline-text">为什么这么想</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E8%A7%A3%E5%86%B3%E6%80%9D%E8%B7%AF"><span class="mobile-outline-text">解决思路</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88"><span class="mobile-outline-text">最终方案</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E7%BB%93%E6%9E%9C"><span class="mobile-outline-text">结果</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#2-%E7%9C%9F%E5%AE%9E%E6%95%B0%E6%8D%AE%EF%BC%9A%E4%BB%8E-fixture-%E5%88%B0%E4%B8%9C%E6%96%B9%E8%B4%A2%E5%AF%8C"><span class="mobile-outline-text">2. 真实数据：从 fixture 到东方财富</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98-2"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%83%B3-2"><span class="mobile-outline-text">为什么这么想</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E8%A7%A3%E5%86%B3%E6%80%9D%E8%B7%AF-2"><span class="mobile-outline-text">解决思路</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88-2"><span class="mobile-outline-text">最终方案</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E7%BB%93%E6%9E%9C-2"><span class="mobile-outline-text">结果</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#3-IP-%E8%A2%AB%E5%B0%81%EF%BC%9A%E5%A4%87%E7%94%A8%E6%BA%90%E4%B8%8E%E3%80%8C%E9%99%8D%E7%BA%A7%E8%A6%81%E8%AF%B4%E5%AE%9E%E8%AF%9D%E3%80%8D"><span class="mobile-outline-text">3. IP 被封：备用源与「降级要说实话」</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98-3"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%83%B3-3"><span class="mobile-outline-text">为什么这么想</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E8%A7%A3%E5%86%B3%E6%80%9D%E8%B7%AF-3"><span class="mobile-outline-text">解决思路</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88-3"><span class="mobile-outline-text">最终方案</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E7%BB%93%E6%9E%9C-3"><span class="mobile-outline-text">结果</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#4-%E5%AE%A1%E6%9F%A5%E8%80%85%E7%9E%8E%E6%8A%A5%EF%BC%9A%E5%91%BD%E5%90%8D%E7%A9%BA%E9%97%B4%E4%B8%8E%E3%80%8C%E4%B8%8E%E4%BA%8B%E5%AE%9E%E5%AF%B9%E8%B4%A6%E3%80%8D"><span class="mobile-outline-text">4. 审查者瞎报：命名空间与「与事实对账」</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98-4"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%83%B3-4"><span class="mobile-outline-text">为什么这么想</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E8%A7%A3%E5%86%B3%E6%80%9D%E8%B7%AF-4"><span class="mobile-outline-text">解决思路</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88-4"><span class="mobile-outline-text">最终方案</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E7%BB%93%E6%9E%9C-4"><span class="mobile-outline-text">结果</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#5-%E5%8D%A1%E6%AD%BB%E7%83%A7-Token%EF%BC%9A%E8%B9%A6%E4%B8%8D%E5%87%BA%E5%AD%97%EF%BC%88%E6%95%B4%E4%B8%AA%E9%A1%B9%E7%9B%AE%E6%9C%80%E7%97%9B%E7%9A%84%E4%B8%80%E7%AB%A0%EF%BC%89"><span class="mobile-outline-text">5. 卡死烧 Token：蹦不出字（整个项目最痛的一章）</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98-5"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%83%B3-5"><span class="mobile-outline-text">为什么这么想</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E8%A7%A3%E5%86%B3%E6%80%9D%E8%B7%AF-5"><span class="mobile-outline-text">解决思路</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88%EF%BC%9A%E4%BA%94%E9%81%93%E9%98%B2%E7%BA%BF"><span class="mobile-outline-text">最终方案：五道防线</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E7%BB%93%E6%9E%9C-5"><span class="mobile-outline-text">结果</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E8%BF%99%E4%B8%80%E7%AB%A0%E7%95%99%E4%B8%8B%E7%9A%84%E5%9B%9B%E6%9D%A1%E6%95%99%E8%AE%AD"><span class="mobile-outline-text">这一章留下的四条教训</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#6-%E7%95%8C%E9%9D%A2%E7%82%B9%E4%B8%8D%E5%8A%A8%E3%80%81%E7%A9%BA%E5%AF%B9%E8%AF%9D%E5%A0%86%E7%A7%AF"><span class="mobile-outline-text">6. 界面点不动、空对话堆积</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98-6"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%83%B3-6"><span class="mobile-outline-text">为什么这么想</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E8%A7%A3%E5%86%B3%E6%80%9D%E8%B7%AF-6"><span class="mobile-outline-text">解决思路</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88-5"><span class="mobile-outline-text">最终方案</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E7%BB%93%E6%9E%9C-6"><span class="mobile-outline-text">结果</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#7-2-0%EF%BC%9A%E6%8A%8A%E6%89%A7%E8%A1%8C%E9%AA%A8%E6%9E%B6%E9%87%8D%E5%81%9A%E4%B8%80%E9%81%8D"><span class="mobile-outline-text">7. 2.0：把执行骨架重做一遍</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#P0-1-Provider-%E5%B1%82%EF%BC%9A%E8%83%BD%E5%8A%9B%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83-%E7%AD%96%E7%95%A5%E7%BD%91%E5%85%B3"><span class="mobile-outline-text">P0-1 Provider 层：能力注册中心 + 策略网关</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#P0-2-%E7%BB%9F%E4%B8%80%E5%B7%A5%E5%85%B7%E6%89%A7%E8%A1%8C%E7%AE%A1%E7%BA%BF"><span class="mobile-outline-text">P0-2 统一工具执行管线</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#P0-3-%E7%8B%AC%E7%AB%8B%E7%9A%84%E8%AF%81%E6%8D%AE%E6%A0%A1%E9%AA%8C%E5%99%A8"><span class="mobile-outline-text">P0-3 独立的证据校验器</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#P1-4-%E7%BB%9F%E4%B8%80%E6%89%A7%E8%A1%8C%E5%BE%AA%E7%8E%AF-%E4%B8%89%E5%B1%82%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="mobile-outline-text">P1-4 统一执行循环 + 三层上下文</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#P1-5-%E4%B8%89%E6%A8%A1%E5%9D%97%E8%BE%B9%E7%95%8C-%E9%83%A8%E5%88%86%E6%88%90%E5%8A%9F"><span class="mobile-outline-text">P1-5 三模块边界 + 部分成功</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#P1-6-%E5%90%8E%E5%8F%B0%E8%BF%90%E8%A1%8C%E4%B8%8E%E6%96%AD%E7%BA%BF%E9%87%8D%E8%BF%9E"><span class="mobile-outline-text">P1-6 后台运行与断线重连</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#8-%E5%89%8D%E7%AB%AF%EF%BC%9A%E5%85%88%E9%87%8D%E5%81%9A%EF%BC%8C%E5%86%8D%E5%9B%9E%E6%BB%9A"><span class="mobile-outline-text">8. 前端：先重做，再回滚</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98-7"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%83%B3-7"><span class="mobile-outline-text">为什么这么想</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88%EF%BC%88%E7%AC%AC%E4%B8%80%E7%89%88%EF%BC%89"><span class="mobile-outline-text">最终方案（第一版）</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E7%BB%93%E6%9E%9C-7"><span class="mobile-outline-text">结果</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#9-%E5%A4%96%E9%83%A8%E8%A7%86%E8%A7%92%EF%BC%9A%E5%BD%93%E5%88%AB%E4%BA%BA%E6%8B%BF%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E5%86%99%E7%AE%80%E5%8E%86"><span class="mobile-outline-text">9. 外部视角：当别人拿这个项目写简历</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E9%97%AE%E9%A2%98-8"><span class="mobile-outline-text">问题</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%80%BC%E5%BE%97%E8%AE%B0"><span class="mobile-outline-text">为什么值得记</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E5%AE%83%E6%8C%91%E4%B8%AD%E7%9A%84%E5%8D%96%E7%82%B9"><span class="mobile-outline-text">它挑中的卖点</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E5%AE%83%E9%80%BC%E5%87%BA%E7%9A%84%E5%B7%AE%E8%B7%9D"><span class="mobile-outline-text">它逼出的差距</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E5%AE%83%E6%9A%B4%E9%9C%B2%E7%9A%84%E6%BB%9E%E5%90%8E"><span class="mobile-outline-text">它暴露的滞后</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#10-%E6%96%B9%E6%B3%95%E8%AE%BA%EF%BC%9A%E5%8F%AF%E4%BB%A5%E5%A4%8D%E7%94%A8%E7%9A%84%E9%83%A8%E5%88%86"><span class="mobile-outline-text">10. 方法论：可以复用的部分</span></a><ol class="mobile-outline-child"><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E6%AF%8F%E6%AC%A1%E4%BF%AE-bug-%E7%9A%84%E4%B8%89%E6%AD%A5"><span class="mobile-outline-text">每次修 bug 的三步</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%BA%94%E4%B8%AA%E5%88%A4%E6%96%AD%EF%BC%8C%E4%BA%8B%E5%90%8E%E7%9C%8B%E6%98%AF%E5%AF%B9%E7%9A%84"><span class="mobile-outline-text">五个判断，事后看是对的</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E5%9B%9B%E4%B8%AA%E5%88%A4%E6%96%AD%EF%BC%8C%E4%BA%8B%E5%90%8E%E7%9C%8B%E6%98%AF%E9%94%99%E7%9A%84"><span class="mobile-outline-text">四个判断，事后看是错的</span></a></li><li class="mobile-outline-item mobile-outline-level-3"><a class="mobile-outline-link" href="#%E4%B8%80%E6%9D%A1%E8%B4%AF%E7%A9%BF%E5%A7%8B%E7%BB%88%E7%9A%84%E5%8E%9F%E5%88%99"><span class="mobile-outline-text">一条贯穿始终的原则</span></a></li></ol></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#11-%E9%99%84%E5%BD%95%EF%BC%9A%E4%B8%80%E4%BA%9B%E6%95%B0%E5%AD%97"><span class="mobile-outline-text">11. 附录：一些数字</span></a></li><li class="mobile-outline-item mobile-outline-level-2"><a class="mobile-outline-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="mobile-outline-text">写在最后</span></a></li></ol></nav></details>
 
@@ -1031,7 +1035,7 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
     
       <span class="category-chain">
         
-  <a href="/steven2004.github.io/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E8%B7%B5/" class="category-chain-item">项目实践</a>
+  <a href="/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E8%B7%B5/" class="category-chain-item">项目实践</a>
   
   
 
@@ -1046,17 +1050,17 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/steven2004.github.io/tags/Agent/" class="print-no-link">#Agent</a>
+        <a href="/tags/Agent/" class="print-no-link">#Agent</a>
       
-        <a href="/steven2004.github.io/tags/MCP/" class="print-no-link">#MCP</a>
+        <a href="/tags/MCP/" class="print-no-link">#MCP</a>
       
-        <a href="/steven2004.github.io/tags/LangGraph/" class="print-no-link">#LangGraph</a>
+        <a href="/tags/LangGraph/" class="print-no-link">#LangGraph</a>
       
-        <a href="/steven2004.github.io/tags/Vibe-Coding/" class="print-no-link">#Vibe Coding</a>
+        <a href="/tags/Vibe-Coding/" class="print-no-link">#Vibe Coding</a>
       
-        <a href="/steven2004.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+        <a href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
       
-        <a href="/steven2004.github.io/tags/%E9%87%8F%E5%8C%96%E6%8A%95%E7%A0%94/" class="print-no-link">#量化投研</a>
+        <a href="/tags/%E9%87%8F%E5%8C%96%E6%8A%95%E7%A0%94/" class="print-no-link">#量化投研</a>
       
     </div>
   
@@ -1069,7 +1073,7 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
   <div class="license-box my-3">
     <div class="license-title">
       <div>金融Fin-agent项目开发版本迭代实录</div>
-      <div>https://cplasf2049.github.io/steven2004.github.io/2026/11/04/fin-agent-version-log/</div>
+      <div>https://cplasf2049.github.io/2026/11/04/fin-agent-version-log/</div>
     </div>
     <div class="license-meta">
       
@@ -1125,7 +1129,7 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/steven2004.github.io/2026/11/16/laya-deep-architecture/" title="Laya 深度架构解读：ModernBERT 主干、双分支决策头与 RLCD">
+                      <a href="/2026/11/16/laya-deep-architecture/" title="Laya 深度架构解读：ModernBERT 主干、双分支决策头与 RLCD">
                         <i class="iconfont icon-arrowleft"></i>
                         <span class="hidden-mobile">Laya 深度架构解读：ModernBERT 主干、双分支决策头与 RLCD</span>
                         <span class="visible-mobile">上一篇</span>
@@ -1135,7 +1139,7 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
                   <article class="post-next col-6">
                     
                     
-                      <a href="/steven2004.github.io/2026/10/30/quantum-autoencoder-notes/" title="量子自编码网络学习笔记">
+                      <a href="/2026/10/30/quantum-autoencoder-notes/" title="量子自编码网络学习笔记">
                         <span class="hidden-mobile">量子自编码网络学习笔记</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
@@ -1165,7 +1169,7 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
       window.UtterancesThemeDark = dark;
       var s = document.createElement('script');
       s.setAttribute('src', 'https://utteranc.es/client.js');
-      s.setAttribute('repo', 'CPLASF2049/steven2004.github.io');
+      s.setAttribute('repo', 'CPLASF2049/CPLASF2049.github.io');
       s.setAttribute('issue-term', 'pathname');
       
       s.setAttribute('label', 'utterances');
@@ -1304,8 +1308,8 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
 
 <script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
 <script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/steven2004.github.io/js/events.js" ></script>
-<script  src="/steven2004.github.io/js/plugins.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
 
 
 
@@ -1471,20 +1475,20 @@ python scripts/eval_suite.py <span class="hljs-comment"># 评测集</span></code
 
   <script>Fluid.plugins.imageCaption();</script>
 
-  <script  src="/steven2004.github.io/js/local-search.js" ></script>
+  <script  src="/js/local-search.js" ></script>
 
 
 
 
   
-<script src="/steven2004.github.io/js/custom.js"></script>
-<script src="/steven2004.github.io/js/hero-writing.js"></script>
+<script src="/js/custom.js"></script>
+<script src="/js/hero-writing.js"></script>
 
 
 
 <!-- 主题的启动项，将它保持在最底部 -->
 <!-- the boot of the theme, keep it at the bottom -->
-<script  src="/steven2004.github.io/js/boot.js" ></script>
+<script  src="/js/boot.js" ></script>
 
 
   
