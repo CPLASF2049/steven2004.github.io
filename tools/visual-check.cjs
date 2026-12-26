@@ -309,11 +309,20 @@ async function main() {
   const search = await evaluate(`(() => {const b=document.querySelector('[data-target="#modalSearch"]');b?.click();return !!b})()`);
   await sleep(500);
   const searchVisible = await evaluate(`!!document.querySelector('#modalSearch.show')`);
+  let searchText = '';
   if (searchVisible) {
+    for (let n = 0; n < 100; n++) {
+      const loading = await evaluate(`!!document.querySelector('#local-search-result .spinner-border') || (document.querySelector('#local-search-result')?.textContent || '').includes('Loading')`);
+      if (!loading) break;
+      await sleep(150);
+    }
     await evaluate(`(() => {const i=document.querySelector('#local-search-input');i.value='Agent';i.dispatchEvent(new Event('input',{bubbles:true}));})()`);
-    await sleep(1000);
+    for (let n = 0; n < 80; n++) {
+      searchText = await evaluate(`document.querySelector('#local-search-result')?.textContent.trim().slice(0,300) || ''`);
+      if (searchText.includes('金融Fin-agent')) break;
+      await sleep(150);
+    }
   }
-  const searchText = await evaluate(`document.querySelector('#local-search-result')?.textContent.trim().slice(0,300) || ''`);
   results.push({ name:'search', exists:search, opens:searchVisible, results:searchText });
   await visit('article-mobile', '2026/11/04/fin-agent-version-log/', 390, 844, false, '#board');
   await visit('article-dark', '2026/11/04/fin-agent-version-log/', 1440, 1000, true, '#board');
@@ -321,7 +330,12 @@ async function main() {
   await visit('archive-desktop', 'archives/', 1440, 1000);
   await call('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await call('Page.navigate', {url: origin + prefix});
-  await sleep(2500);
+  await sleep(500);
+  for (let n = 0; n < 100; n++) {
+    if (await evaluate(`document.readyState === 'complete'`)) break;
+    await sleep(150);
+  }
+  await sleep(1000);
   const hearts = await evaluate(`(() => { document.body.dispatchEvent(new MouseEvent('click', {bubbles:true,clientX:300,clientY:300})); return document.querySelectorAll('.fx-heart').length; })()`);
   await sleep(2000);
   const heartsAfter = await evaluate(`document.querySelectorAll('.fx-heart').length`);
